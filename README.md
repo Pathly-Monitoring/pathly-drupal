@@ -3,7 +3,7 @@
 Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if
 the services behind it hold.
 
-This module connects a Drupal 10 or 11 site to [Pathly](https://pathlyhq.com):
+This module connects a Drupal 10 or 11 site to [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-drupal):
 
 - **Ping**: created automatically on the address of the site as soon as the API
   key is saved. If a Ping already watches this address, the module uses it.
@@ -116,7 +116,7 @@ See `tests/README.md` for the Docker setup used on a workstation.
 
 ## Maintainers
 
-- Pathly, [pathlyhq.com](https://pathlyhq.com)
+- Pathly, [pathlyhq.com](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-drupal)
 
 ## License
 
