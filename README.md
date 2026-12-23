@@ -27,7 +27,8 @@ The module is a client of the public Pathly API. It only calls
 
 - Drupal 10.3 or later, or Drupal 11.
 - PHP 8.1 or later.
-- A Pathly account. 14-day free trial, without a card, then from €7 per scenario per month excl. VAT. 50 Ping are free:
+- A Pathly account. 14-day free trial, without a card, then from €7 per
+  scenario per month excl. VAT. 50 Ping are free:
   [create a free account](https://pathlyhq.com/en/login?mode=signup&ref=drupal&utm_source=drupal&utm_medium=module).
 
 ## Installation
