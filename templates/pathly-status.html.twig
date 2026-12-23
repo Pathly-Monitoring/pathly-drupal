@@ -7,7 +7,8 @@
  * - data: report read from Pathly (see StatusReport::build()).
  * - settings_url: settings of the module.
  * - app_url: Pathly app.
- * - signup_url: free sign-up on Pathly.
+ * - signup_url: sign-up on Pathly (14-day trial).
+ * - deployed_url: button "I just updated my site" (CSRF-protected link).
  */
 #}
 {% set labels = {
@@ -20,11 +21,28 @@
     <p>{{ 'The site is not connected to Pathly yet.'|t }}</p>
     <p>
       <a href="{{ settings_url }}">{{ 'Connect the site'|t }}</a>
-      · <a href="{{ signup_url }}" target="_blank" rel="noopener">{{ 'Create a free account'|t }}</a>
+      · <a href="{{ signup_url }}" target="_blank" rel="noopener">{{ 'Start the 14-day trial'|t }}</a>
     </p>
   {% elseif data.error %}
     <p class="pathly-status__error">{{ data.error }}</p>
   {% else %}
+    {% set count = data.problems|default(0) %}
+    {% if count > 0 %}
+      <p class="pathly-status__headline pathly-status__headline--fail">
+        {% trans %}{{ count }} problem on your cart{% plural count %}{{ count }} problems on your cart{% endtrans %}
+      </p>
+    {% elseif data.ping or data.flow %}
+      <p class="pathly-status__headline pathly-status__headline--ok">{{ 'All good'|t }}</p>
+    {% else %}
+      <p class="pathly-status__headline">{{ 'Waiting for the first tests'|t }}</p>
+    {% endif %}
+    <p class="pathly-status__counts">
+      {% set count = data.passed|default(0) %}
+      {% trans %}{{ count }} test passed{% plural count %}{{ count }} tests passed{% endtrans %}
+      ·
+      {% set count = data.proposals|default(0) %}
+      {% trans %}{{ count }} proposal{% plural count %}{{ count }} proposals{% endtrans %}
+    </p>
     <dl class="pathly-status__list">
       {% for name, scenario in { 'Ping': data.ping, 'Flow': data.flow } %}
         <dt>{{ name }}</dt>
@@ -59,12 +77,16 @@
     {% if data.account %}
       <h3>{{ 'Plan'|t }}: {{ data.account.plan.name }}</h3>
       <ul class="pathly-status__quotas">
-        {% for name, quota in { 'Ping': data.account.quotas.ping, 'Flow': data.account.quotas.flow, 'Lumi': data.account.quotas.assistantTrials } %}
+        {% for name, quota in { 'Ping': data.account.quotas.ping, 'Flow': data.account.quotas.flow, ('Agent'|t): data.account.quotas.assistantTrials } %}
           {% if quota %}
             <li>{{ name }}: {{ quota.used }} / {{ quota.limit ?? '∞' }}</li>
           {% endif %}
         {% endfor %}
       </ul>
+      <p>
+        <a class="button" href="{{ deployed_url }}">{{ 'I just updated my site'|t }}</a>
+      </p>
+      <p class="description">{{ 'Pathly, the AI test agent: €7, €19 or €49 excl. VAT per month and per scenario, 14-day trial.'|t }}</p>
       <p>
         <a href="{{ app_url }}/dashboard" target="_blank" rel="noopener">{{ 'Open Pathly'|t }}</a>
         {% if data.account.billingUrl %}

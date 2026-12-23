@@ -238,20 +238,20 @@ class SettingsFormTest extends PathlyKernelTestBase {
       ],
       'POST /v1/flow-assistant/trials' => [202, ['id' => self::TRIAL]],
     ]);
-    $this->submit(['confirm_owner' => NULL], 'Prepare the Flow with Lumi');
+    $this->submit(['confirm_owner' => NULL], 'Prepare the Flow with the agent');
     $this->assertSame(['Confirm that you manage this site first.'], $this->messages('error'));
     $this->assertCount(0, FakeApi::calls('POST /v1/flow-assistant/detect'));
 
     $this->container->get('messenger')->deleteAll();
-    $this->submit(['confirm_owner' => 1], 'Prepare the Flow with Lumi');
+    $this->submit(['confirm_owner' => 1], 'Prepare the Flow with the agent');
     $this->assertSame(self::TRIAL, $state->get(Connector::TRIAL)['id']);
-    $this->assertContains('Lumi is exploring the site. Refresh this page in a minute.', $this->messages('status'));
+    $this->assertContains('The agent is exploring the site. Refresh this page in a minute.', $this->messages('status'));
 
     // Another start that Lumi refuses.
     $state->delete(Connector::TRIAL);
     $this->container->get('messenger')->deleteAll();
-    $this->submit(['confirm_owner' => 1], 'Prepare the Flow with Lumi');
-    $this->assertSame(['Lumi could not open the site. Check that it is public.'], $this->messages('error'));
+    $this->submit(['confirm_owner' => 1], 'Prepare the Flow with the agent');
+    $this->assertSame(['The Pathly agent could not open the site. Check that it is public.'], $this->messages('error'));
 
     // Waiting, then ready.
     $state->set(Connector::TRIAL, ['id' => self::TRIAL]);
@@ -276,9 +276,9 @@ class SettingsFormTest extends PathlyKernelTestBase {
     $state->set(Connector::TRIAL, ['id' => self::TRIAL]);
     $this->container->get('messenger')->deleteAll();
     $this->submit(['proposal' => 0], 'Save this Flow');
-    $this->assertSame(['Your Pathly plan is full. Upgrade it in Pathly, or remove a Ping or a Flow.'], $this->messages('error'));
+    $this->assertSame(['All your Pathly slots are taken. Add one in Pathly, or remove a Ping or a Flow.'], $this->messages('error'));
 
-    $this->submit([], 'Start Lumi again');
+    $this->submit([], 'Start the agent again');
     $this->assertNull($state->get(Connector::TRIAL));
   }
 

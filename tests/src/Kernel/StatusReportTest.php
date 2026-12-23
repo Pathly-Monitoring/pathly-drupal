@@ -100,7 +100,7 @@ class StatusReportTest extends PathlyKernelTestBase {
     $this->assertCount($calls, FakeApi::$log);
 
     // The rendered report: block, report page, template.
-    $build = (new ReportController($this->report()))->page();
+    $build = (new ReportController($this->report(), $this->container->get('pathly.connector')))->page();
     $this->assertSame('pathly_status', $build['#theme']);
     $this->render($build);
     $this->assertText('Add to cart: not found');
