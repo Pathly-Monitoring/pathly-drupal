@@ -1,17 +1,29 @@
 # Pathly
 
-Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if
-the services behind it hold.
+Pathly tests your site like a visitor and tells you when something breaks.
 
 This module connects a Drupal 10 or 11 site to [Pathly](https://pathlyhq.com?utm_source=github&utm_campaign=pathly-drupal):
 
 - **Ping**: created automatically on the address of the site as soon as the API
   key is saved. If a Ping already watches this address, the module uses it.
-- **Flow**: Lumi, the Pathly Flow assistant, recognizes Drupal and prepares a
+- **Flow**: Pathly, the AI test agent, recognizes Drupal and prepares a
   Flow (contact form stopped before sending, login page; the cart with Drupal
-  Commerce when Lumi proposes it). Each proposed Flow is replayed once before
-  it is shown. You choose it in one click. You can also use a Flow that
+  Commerce when the agent proposes it). Each proposed Flow is replayed once
+  before it is shown. You choose it in one click. You can also use a Flow that
   already exists in your Pathly account.
+- **Proof of ownership in one click**: once the key is saved, the module asks
+  Pathly for the verification tag and prints it in the head of every page
+  (`<meta name="pathly-verification" ...>`). Nothing is printed before
+  the connection. Cron asks again once an hour while the tag is missing.
+- **"I updated" signal**: automatic after an update of Drupal core, a theme or
+  a module (the cause is sent: `update_core`, `update_theme`, `update_module`),
+  and by hand with the button "I just updated my site" in the report.
+- **Dashboard panel**: "All good" or "1 problem on your cart", tests passed
+  and proposals of the agent.
+- **Languages**: English, French, Spanish, German, Italian and Brazilian
+  Portuguese (`translations/*.po`, a unit test checks that no key is missing).
+- **Price**: Pathly, the AI test agent: EUR 7, 19 or 49 excl. VAT per month
+  and per scenario, 14-day trial.
 - **Replay after updates**: the Flow (or the Ping, without a Flow) runs again
   after each update of Drupal core, a module or a theme.
 - **Administration**: a "Pathly: Ping and Flow status" block (Ping and Flow
@@ -27,7 +39,7 @@ The module is a client of the public Pathly API. It only calls
 
 - Drupal 10.3 or later, or Drupal 11.
 - PHP 8.1 or later.
-- A Pathly account. The Solo plan is free, without a card:
+- A Pathly account. The 14-day trial needs no card:
   [create a free account](https://pathlyhq.com/en/login?mode=signup&ref=drupal&utm_source=drupal&utm_medium=module).
 
 ## Installation
@@ -48,7 +60,8 @@ Installing the module sends nothing to Pathly.
 2. In Drupal, go to Configuration, Web services, Pathly
    (`/admin/config/services/pathly`) and paste the key. The Ping is created.
 3. In the Flow section, confirm that you manage the site, then click "Prepare
-   the Flow with Lumi". Come back a minute later, choose the Flow and save it.
+   the Flow with the agent". Come back a minute later, choose the Flow and
+   save it.
 4. Place the "Pathly: Ping and Flow status" block in the administration theme,
    or in the Dashboard of Drupal CMS. It is only shown to the users with the
    "Administer Pathly" permission.

@@ -31,6 +31,11 @@ class UpdateWatcher {
   public const FINGERPRINT = 'pathly.fingerprint';
 
   /**
+   * State key of the installed versions, to tell what changed.
+   */
+  public const VERSIONS = 'pathly.versions';
+
+  /**
    * State key of the time of the last replay.
    */
   public const LAST_REPLAY = 'pathly.last_replay';
@@ -56,14 +61,49 @@ class UpdateWatcher {
    * Fingerprint of Drupal core and of the installed modules and themes.
    */
   public function fingerprint(): string {
+    return \hash('sha256', \serialize($this->versions()));
+  }
+
+  /**
+   * Versions of Drupal core and of the installed modules and themes.
+   *
+   * Keys are "drupal", "module:name" and "theme:name".
+   *
+   * @return array<string, string>
+   *   Version by key.
+   */
+  public function versions(): array {
     $versions = ['drupal' => \Drupal::VERSION];
-    foreach ([$this->modules, $this->themes] as $list) {
+    foreach (['module' => $this->modules, 'theme' => $this->themes] as $type => $list) {
       foreach ($list->getAllInstalledInfo() as $name => $info) {
-        $versions[$name] = (string) ($info['version'] ?? '');
+        $versions[$type . ':' . $name] = (string) ($info['version'] ?? '');
       }
     }
     \ksort($versions);
-    return \hash('sha256', \serialize($versions));
+    return $versions;
+  }
+
+  /**
+   * Cause of a change for the signal: update_core, update_theme, update_module.
+   *
+   * @param array|null $previous
+   *   The versions at the last check, when known.
+   * @param array $current
+   *   The versions now.
+   */
+  public function reason(?array $previous, array $current): string {
+    if (!\is_array($previous)) {
+      return 'update_module';
+    }
+    if (($previous['drupal'] ?? NULL) !== $current['drupal']) {
+      return 'update_core';
+    }
+    foreach ($current as $key => $version) {
+      if (\str_starts_with($key, 'theme:') && ($previous[$key] ?? NULL) !== $version) {
+        return 'update_theme';
+      }
+    }
+    return 'update_module';
   }
 
   /**
@@ -76,12 +116,14 @@ class UpdateWatcher {
    *   TRUE when a replay was requested.
    */
   public function check(string $trigger): bool {
-    $current = $this->fingerprint();
+    $versions = $this->versions();
+    $current = \hash('sha256', \serialize($versions));
     $previous = $this->state->get(self::FINGERPRINT);
     if ($previous === $current) {
       return FALSE;
     }
-    $this->state->set(self::FINGERPRINT, $current);
+    $previousVersions = $this->state->get(self::VERSIONS);
+    $this->state->setMultiple([self::FINGERPRINT => $current, self::VERSIONS => $versions]);
     // First check, replay turned off, or no key: remember the versions only.
     if ($previous === NULL || !$this->configFactory->get('pathly.settings')->get('replay_after_updates') || !$this->connector->isConnected()) {
       return FALSE;
@@ -91,7 +133,7 @@ class UpdateWatcher {
       return FALSE;
     }
     $this->state->set(self::LAST_REPLAY, $now);
-    return $this->connector->replay($trigger);
+    return $this->connector->replay($trigger, $this->reason($previousVersions, $versions));
   }
 
 }

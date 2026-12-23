@@ -119,28 +119,71 @@ class PathlyClient {
   }
 
   /**
-   * Asks Lumi whether it can prepare a Flow on the site.
+   * Proof of ownership: the tag Pathly wants in the head of the home page.
+   *
+   * `GET /v1/sites/{site}/ownership-proof`.
+   */
+  public function ownershipProof(string $site): array {
+    return $this->request('GET', '/v1/sites/' . self::site($site) . '/ownership-proof');
+  }
+
+  /**
+   * Signal "I updated": Pathly replays the tests and compares.
+   *
+   * `POST /v1/sites/{site}/deployed`.
+   *
+   * @param string $site
+   *   Domain of the site.
+   * @param string $reason
+   *   One of update_module, update_theme, update_core or manual.
+   */
+  public function deployed(string $site, string $reason): array {
+    return $this->request('POST', '/v1/sites/' . self::site($site) . '/deployed', [
+      'url' => 'https://' . \strtolower($site),
+      'source' => 'drupal',
+      'reason' => $reason,
+    ]);
+  }
+
+  /**
+   * Scenarios proposed by Pathly for the site.
+   *
+   * Route: `GET /v1/sites/{site}/proposals`.
+   */
+  public function proposals(string $site): array {
+    return $this->request('GET', '/v1/sites/' . self::site($site) . '/proposals')['items'] ?? [];
+  }
+
+  /**
+   * State of the site: all good, or what fails. `GET /v1/sites/{site}/status`.
+   */
+  public function siteStatus(string $site): array {
+    return $this->request('GET', '/v1/sites/' . self::site($site) . '/status');
+  }
+
+  /**
+   * Asks the Pathly agent whether it can prepare a Flow on the site.
    */
   public function detect(string $url): array {
     return $this->request('POST', '/v1/flow-assistant/detect', ['url' => $url]);
   }
 
   /**
-   * Starts a Lumi trial on the site.
+   * Starts a trial of the Pathly agent on the site.
    */
   public function startTrial(string $url, string $idempotencyKey): array {
     return $this->request('POST', '/v1/flow-assistant/trials', ['url' => $url, 'confirmOwner' => TRUE], $idempotencyKey);
   }
 
   /**
-   * State of a Lumi trial and the Flow it proposes.
+   * State of a trial of the Pathly agent and the Flow it proposes.
    */
   public function getTrial(string $id): array {
     return $this->request('GET', '/v1/flow-assistant/trials/' . self::id($id));
   }
 
   /**
-   * Saves a Flow proposed by Lumi.
+   * Saves a Flow proposed by the Pathly agent.
    */
   public function saveTrial(string $id, int $index, string $idempotencyKey): array {
     return $this->request('POST', '/v1/flow-assistant/trials/' . self::id($id) . '/save', ['index' => $index], $idempotencyKey);
@@ -202,6 +245,16 @@ class PathlyClient {
       return $data;
     }
     throw new PathlyApiException($status, (string) ($data['code'] ?? ''), (string) ($data['error'] ?? 'HTTP ' . $status), $data);
+  }
+
+  /**
+   * Checks a domain before putting it in a path.
+   */
+  protected static function site(string $site): string {
+    if (!\preg_match('/^[a-z0-9]([a-z0-9.-]{0,251}[a-z0-9])?$/i', $site)) {
+      throw new PathlyApiException(400, 'bad_site', 'Invalid site domain.');
+    }
+    return \rawurlencode(\strtolower($site));
   }
 
   /**

@@ -12,7 +12,7 @@ use Drupal\pathly\Api\PathlyClient;
 use Psr\Log\LoggerInterface;
 
 /**
- * Links the site to Pathly: Ping, Flow prepared by Lumi, replay and badge.
+ * Links the site to Pathly: Ping, Flow prepared by the agent, replay, badge.
  *
  * Nothing is sent to Pathly before the administrator saves an API key. Then
  * only the address of the site goes out (and the Drupal and module versions,
@@ -28,6 +28,19 @@ class Connector {
   public const TRIAL = 'pathly.trial';
   public const SITE_URL = 'pathly.site_url';
   public const STATUS_PAGE = 'pathly.status_page';
+  public const PROOF = 'pathly.proof';
+  public const PROOF_ATTEMPT = 'pathly.proof_attempt';
+  public const LAST_DEPLOY = 'pathly.last_deploy';
+
+  /**
+   * Name of the verification tag when Pathly does not give one.
+   */
+  public const PROOF_DEFAULT_NAME = 'pathly-verification';
+
+  /**
+   * Seconds between two attempts to get a missing verification tag.
+   */
+  public const PROOF_RETRY = 3600;
 
   /**
    * Every State key, removed when the module is uninstalled.
@@ -39,7 +52,11 @@ class Connector {
     self::TRIAL,
     self::SITE_URL,
     self::STATUS_PAGE,
+    self::PROOF,
+    self::PROOF_ATTEMPT,
+    self::LAST_DEPLOY,
     UpdateWatcher::FINGERPRINT,
+    UpdateWatcher::VERSIONS,
     UpdateWatcher::LAST_REPLAY,
   ];
 
@@ -123,7 +140,101 @@ class Connector {
    */
   public function connect(string $key, string $siteUrl): string {
     $this->keys->set($key);
-    return $this->ensurePing($siteUrl);
+    $result = $this->ensurePing($siteUrl);
+    $this->syncProof();
+    return $result;
+  }
+
+  /**
+   * Domain of the site, lower case, without port. NULL when unknown.
+   */
+  public function siteHost(): ?string {
+    $host = \parse_url((string) $this->siteUrl(), PHP_URL_HOST);
+    return \is_string($host) && $host !== '' ? \strtolower($host) : NULL;
+  }
+
+  /**
+   * Keeps only a harmless tag: letters, digits, dash, underscore.
+   *
+   * @return array{name: string, content: string}|null
+   *   The tag, or NULL when the answer is not a safe one.
+   */
+  public static function sanitizeProof(mixed $answer): ?array {
+    if (!\is_array($answer) || !isset($answer['content']) || !\is_string($answer['content'])) {
+      return NULL;
+    }
+    $name = isset($answer['name']) && \is_string($answer['name']) ? $answer['name'] : self::PROOF_DEFAULT_NAME;
+    if (!\preg_match('/^[A-Za-z0-9_\-]{16,128}$/', $answer['content']) || !\preg_match('/^[a-z0-9\-]{3,64}$/', $name)) {
+      return NULL;
+    }
+    return ['name' => $name, 'content' => $answer['content']];
+  }
+
+  /**
+   * Asks Pathly for the verification tag and keeps it.
+   *
+   * A route not deployed yet (404) leaves no tag.
+   *
+   * @return bool
+   *   TRUE when a tag is now printed.
+   */
+  public function syncProof(): bool {
+    $tag = NULL;
+    $host = $this->siteHost();
+    if ($host !== NULL) {
+      try {
+        $tag = self::sanitizeProof($this->client->ownershipProof($host));
+      }
+      catch (PathlyApiException) {
+        $tag = NULL;
+      }
+    }
+    $this->state->setMultiple([self::PROOF => $tag, self::PROOF_ATTEMPT => \time()]);
+    $this->cacheTags->invalidateTags([self::CACHE_TAG]);
+    return $tag !== NULL;
+  }
+
+  /**
+   * Gets a missing tag again, at most once an hour. Called by cron.
+   */
+  public function retryProof(): bool {
+    if (!$this->isConnected() || $this->proofTag() !== NULL || \time() - (int) $this->state->get(self::PROOF_ATTEMPT, 0) < self::PROOF_RETRY) {
+      return FALSE;
+    }
+    return $this->syncProof();
+  }
+
+  /**
+   * The verification tag to print in the head, only on a connected site.
+   *
+   * @return array{name: string, content: string}|null
+   *   The tag, or NULL.
+   */
+  public function proofTag(): ?array {
+    return $this->isConnected() ? self::sanitizeProof($this->state->get(self::PROOF)) : NULL;
+  }
+
+  /**
+   * Tells Pathly the site changed ("I updated"), so it replays the tests.
+   *
+   * A refusal or a route not deployed yet (404) is not an error here.
+   *
+   * @param string $reason
+   *   One of update_module, update_theme, update_core or manual.
+   */
+  public function signalDeployed(string $reason): bool {
+    $host = $this->siteHost();
+    if ($host === NULL || !$this->isConnected()) {
+      return FALSE;
+    }
+    try {
+      $this->client->deployed($host, $reason);
+    }
+    catch (PathlyApiException) {
+      return FALSE;
+    }
+    $this->state->set(self::LAST_DEPLOY, \time());
+    return TRUE;
   }
 
   /**
@@ -191,10 +302,10 @@ class Connector {
   }
 
   /**
-   * Asks Lumi to prepare a Flow on the site.
+   * Asks the Pathly agent to prepare a Flow on the site.
    *
    * @return array
-   *   What Lumi recognized (siteKind, remaining trials...).
+   *   What the agent recognized (siteKind, remaining trials...).
    */
   public function prepareFlow(): array {
     $url = $this->siteUrl() ?? throw new ConnectorException('not_connected');
@@ -217,7 +328,7 @@ class Connector {
   }
 
   /**
-   * The current Lumi trial, or NULL.
+   * The current trial of the agent, or NULL.
    */
   public function trial(): ?array {
     $trial = $this->state->get(self::TRIAL);
@@ -237,7 +348,7 @@ class Connector {
   }
 
   /**
-   * Forgets the current Lumi trial.
+   * Forgets the current trial of the agent.
    */
   public function forgetTrial(): void {
     $this->state->delete(self::TRIAL);
@@ -258,7 +369,7 @@ class Connector {
   }
 
   /**
-   * Saves the Flow chosen among the proposals of Lumi.
+   * Saves the Flow chosen among the proposals of the agent.
    *
    * @return string
    *   Identifier of the Flow.
@@ -285,8 +396,11 @@ class Connector {
 
   /**
    * Runs the Flow (or the Ping, without a Flow) after an update.
+   *
+   * The signal "I updated" goes first, so Pathly replays and compares.
    */
-  public function replay(string $trigger): bool {
+  public function replay(string $trigger, string $reason = 'update_module'): bool {
+    $this->signalDeployed($reason);
     $id = $this->flowId() ?? $this->pingId();
     if ($id === NULL) {
       return FALSE;

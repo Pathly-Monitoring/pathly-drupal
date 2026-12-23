@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\pathly\Connector;
 use Drupal\pathly\ConnectorException;
 
 /**
@@ -17,7 +18,7 @@ function pathly_help(string $route_name, RouteMatchInterface $route_match): ?str
   if ($route_name !== 'help.page.pathly') {
     return NULL;
   }
-  return '<p>' . t('Pathly watches the path of your visitors: Ping checks that the site answers, Flow replays a visit in a real browser. This module creates the Ping of the site, lets Lumi prepare the Flow, replays the Flow after each update and shows the status in the administration.') . '</p>';
+  return '<p>' . t('Pathly watches the path of your visitors: Ping checks that the site answers, Flow replays a visit in a real browser. This module creates the Ping of the site, lets Pathly, the AI test agent, prepare the Flow, replays the Flow after each update and shows the status in the administration.') . '</p>';
 }
 
 /**
@@ -31,8 +32,30 @@ function pathly_theme(): array {
         'settings_url' => '',
         'app_url' => '',
         'signup_url' => '',
+        'deployed_url' => '',
       ],
     ],
+  ];
+}
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Proof of ownership in one click: the verification tag of Pathly in the head.
+ * Nothing is printed before a key is saved.
+ */
+function pathly_page_attachments(array &$attachments): void {
+  $attachments['#cache']['tags'][] = Connector::CACHE_TAG;
+  $tag = \Drupal::service('pathly.connector')->proofTag();
+  if ($tag === NULL) {
+    return;
+  }
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#tag' => 'meta',
+      '#attributes' => ['name' => $tag['name'], 'content' => $tag['content']],
+    ],
+    'pathly_site_verification',
   ];
 }
 
@@ -57,6 +80,7 @@ function pathly_rebuild(): void {
  */
 function pathly_cron(): void {
   \Drupal::service('pathly.update_watcher')->check('cron');
+  \Drupal::service('pathly.connector')->retryProof();
 }
 
 /**
