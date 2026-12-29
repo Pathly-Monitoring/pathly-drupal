@@ -19,19 +19,18 @@ jour.
 
 ## Description
 
-Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if
-the services behind it hold. (Phrase de marque, identique dans toutes les
+Pathly tests your site like a visitor and tells you when something breaks. (Phrase de marque, identique dans toutes les
 langues.)
 
 Ce module relie un site Drupal 10 ou 11 à [Pathly](https://pathlyhq.com), un
-service de surveillance externe. Il faut un compte Pathly. L'offre Solo est
-gratuite, sans carte.
+service de surveillance externe. Il faut un compte Pathly. L'essai de 14 jours
+est sans carte.
 
 ### Fonctions
 
 - **Ping** : créé sur l'adresse du site dès que la clé d'API est enregistrée.
   Si un Ping surveille déjà cette adresse, le module l'utilise.
-- **Flow préparé par Lumi** : Lumi, l'assistant Flow de Pathly, reconnaît
+- **Flow préparé par Pathly** : Pathly, l'agent IA de test, reconnaît
   Drupal et propose un Flow (formulaire de contact arrêté avant l'envoi, page
   de connexion). Chaque Flow proposé est rejoué une fois avant d'être montré.
   Vous le choisissez en un clic. Vous pouvez aussi utiliser un Flow qui existe
@@ -71,18 +70,18 @@ après chaque mise à jour.
 ## Questions fréquentes
 
 **Le service Pathly est-il gratuit ?**
-L'offre Solo est gratuite, sans carte et sans limite de durée : 5 Ping et
-1 Flow. Les offres payantes sont décrites sur https://pathlyhq.com.
+50 Ping sont gratuits. L'essai de 14 jours est sans carte. Ensuite, chaque
+scénario coûte 7, 19 ou 49 € HT par mois.
 
 **Le module marche-t-il sans compte Pathly ?**
 Non. C'est un client de l'API Pathly. Sans clé, il n'envoie rien.
 
-**Lumi paie-t-il ou envoie-t-il quelque chose sur mon site ?**
+**Pathly paie-t-il ou envoie-t-il quelque chose sur mon site ?**
 Non. Il ne paie rien, n'envoie aucun formulaire et ne saisit que des valeurs
 de test. Vous validez chaque Flow avant son enregistrement.
 
-**Lumi connaît-il Drupal Commerce ?**
-Quand Lumi propose un Flow de panier, le module le choisit en premier sur un
+**Pathly connaît-il Drupal Commerce ?**
+Quand Pathly propose un Flow de panier, le module le choisit en premier sur un
 site avec Drupal Commerce. Sinon, il propose le formulaire de contact et la
 page de connexion. Vous pouvez aussi enregistrer le Flow dans Pathly et
 l'utiliser depuis le module.
@@ -96,7 +95,7 @@ restent dans votre compte Pathly.
 
 - Réglages : clé d'API, lien d'inscription.
 - Ping créé ou rattaché sur l'adresse du site.
-- Flow préparé par Lumi, ou Flow existant.
+- Flow préparé par Pathly, ou Flow existant.
 - Rejeu du Flow après les mises à jour.
 - Bloc d'état et page de rapport : Ping, Flow, dernier échec avec capture,
   offre et quotas.

@@ -78,6 +78,7 @@ class StatusReport {
       '#settings_url' => Url::fromRoute('pathly.settings')->toString(),
       '#app_url' => Links::APP,
       '#signup_url' => Links::signup($this->languageManager->getCurrentLanguage()->getId()),
+      '#deployed_url' => Url::fromRoute('pathly.deployed')->toString(),
       '#attached' => ['library' => ['pathly/admin']],
       '#cache' => ['max-age' => self::TTL, 'tags' => [Connector::CACHE_TAG]],
     ];
@@ -90,6 +91,7 @@ class StatusReport {
     $account = $this->client->account();
     $ping = $this->scenario($this->connector->pingId());
     $flow = $this->scenario($this->connector->flowId());
+    $runs = $this->runs([$flow, $ping]);
     return [
       'connected' => TRUE,
       'error' => NULL,
@@ -97,8 +99,68 @@ class StatusReport {
       'account' => $account,
       'ping' => $ping,
       'flow' => $flow,
-      'failure' => $this->lastFailure([$flow, $ping]),
+      'failure' => $this->lastFailure([$flow, $ping], $runs),
+      'problems' => $this->countProblems([$flow, $ping]),
+      'passed' => $this->countPassed($runs),
+      'proposals' => $this->countProposals(),
     ];
+  }
+
+  /**
+   * Latest runs of each scenario that exists, by identifier.
+   */
+  protected function runs(array $scenarios): array {
+    $runs = [];
+    foreach ($scenarios as $scenario) {
+      if (isset($scenario['id']) && empty($scenario['missing'])) {
+        $runs[(string) $scenario['id']] = $this->client->listRuns((string) $scenario['id']);
+      }
+    }
+    return $runs;
+  }
+
+  /**
+   * Scenarios whose last run failed.
+   */
+  protected function countProblems(array $scenarios): int {
+    $problems = 0;
+    foreach ($scenarios as $scenario) {
+      if (\in_array($scenario['lastStatus'] ?? '', ['fail', 'error'], TRUE)) {
+        $problems++;
+      }
+    }
+    return $problems;
+  }
+
+  /**
+   * Tests passed among the latest runs.
+   */
+  protected function countPassed(array $runs): int {
+    $passed = 0;
+    foreach ($runs as $list) {
+      foreach ($list as $run) {
+        if (($run['status'] ?? '') === 'ok') {
+          $passed++;
+        }
+      }
+    }
+    return $passed;
+  }
+
+  /**
+   * Scenarios proposed by Pathly. A route not deployed yet (404) counts none.
+   */
+  protected function countProposals(): int {
+    $host = $this->connector->siteHost();
+    if ($host === NULL) {
+      return 0;
+    }
+    try {
+      return \count($this->client->proposals($host));
+    }
+    catch (PathlyApiException) {
+      return 0;
+    }
   }
 
   /**
@@ -122,13 +184,13 @@ class StatusReport {
   /**
    * Most recent failed run of the Flow or the Ping, with its screenshot.
    */
-  protected function lastFailure(array $scenarios): ?array {
+  protected function lastFailure(array $scenarios, array $runs): ?array {
     $latest = NULL;
     foreach ($scenarios as $scenario) {
       if (!isset($scenario['id']) || !empty($scenario['missing'])) {
         continue;
       }
-      foreach ($this->client->listRuns((string) $scenario['id']) as $run) {
+      foreach ($runs[(string) $scenario['id']] as $run) {
         if (!\in_array($run['status'] ?? '', ['fail', 'error'], TRUE)) {
           continue;
         }

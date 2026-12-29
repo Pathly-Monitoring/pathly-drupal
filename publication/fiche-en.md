@@ -18,18 +18,17 @@ visitor can walk it, and the Flow replayed after each update.
 
 ## Project page body
 
-Pathly watches the path. Ping if it's up. Flow if a user can walk it. Chain if
-the services behind it hold.
+Pathly tests your site like a visitor and tells you when something breaks.
 
 This module connects a Drupal 10 or 11 site to [Pathly](https://pathlyhq.com),
-an external monitoring service. A Pathly account is required. The Solo plan
-is free, without a card.
+an external monitoring service. A Pathly account is required. The 14-day trial
+needs no card.
 
 ### Features
 
 - **Ping**: created on the address of the site as soon as the API key is
   saved. If a Ping already watches this address, the module uses it.
-- **Flow prepared by Lumi**: Lumi, the Pathly Flow assistant, recognizes Drupal
+- **Flow prepared by Pathly**: Pathly, the AI test agent, recognizes Drupal
   and proposes a Flow (contact form stopped before sending, login page). Each
   proposed Flow is replayed once before it is shown. You choose it in one
   click. You can also use a Flow that already exists in your Pathly account.
@@ -66,18 +65,18 @@ visitor in a real browser (Flow), and replays it after each update.
 ## FAQ
 
 **Is the Pathly service free?**
-The Solo plan is free, without a card and without a time limit: 5 Ping and 1
-Flow. Paid plans are described on https://pathlyhq.com.
+50 Ping are free. The 14-day trial needs no card. Then each scenario costs
+7, 19 or 49 EUR per month excluding VAT.
 
 **Does the module work without a Pathly account?**
 No. It is a client of the Pathly API. Without a key, it sends nothing.
 
-**Does Lumi pay or submit anything on my site?**
+**Does Pathly pay or submit anything on my site?**
 No. It pays nothing, sends no form and only types test values. You validate
 each Flow before it is saved.
 
-**Does Lumi know Drupal Commerce?**
-When Lumi proposes a cart Flow, the module selects it first on a site with
+**Does Pathly know Drupal Commerce?**
+When Pathly proposes a cart Flow, the module selects it first on a site with
 Drupal Commerce. Otherwise it proposes the contact form and the login page.
 You can also record the Flow in Pathly and use it from the module.
 
@@ -90,7 +89,7 @@ Flow stay in your Pathly account.
 
 - Settings: API key, sign-up link.
 - Ping created or reused on the address of the site.
-- Flow prepared by Lumi, or existing Flow.
+- Flow prepared by Pathly, or existing Flow.
 - Replay of the Flow after updates.
 - Status block and report page: Ping, Flow, last failure with screenshot,
   plan and quotas.

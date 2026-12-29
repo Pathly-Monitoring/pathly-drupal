@@ -9,7 +9,7 @@ projet, ni demande de revue.
 |---|---|
 | `fiche-en.md` | Textes à coller sur drupal.org (anglais) : titre, nom court, résumé, description, FAQ, notes de version |
 | `fiche-fr.md` | Les mêmes textes en français, pour relecture |
-| `captures/1-reglages.png` | Écran des réglages : Flow existant, Flow proposé par Lumi, badge |
+| `captures/1-reglages.png` | Écran des réglages : Flow existant, Flow proposé par Pathly, badge |
 | `captures/2-rapport.png` | Rapports, Pathly : Ping, Flow, dernier échec avec sa capture, offre |
 | `captures/3-encart-contenu.png` | Le bloc d'état placé dans l'administration |
 | `captures/4-badge.png` | Le badge dans le pied de page du site, vu par un visiteur |
@@ -25,10 +25,10 @@ de bannière : seul le logo compte.
 1. **#662 en production.** Le module appelle `/v1/account`,
    `/v1/flow-assistant/*`, `/v1/status-pages` et la capture de
    `GET /v1/runs/{id}`. Ces routes sont sur `release/0.4.1`, pas encore sur
-   `main` ni en prod. Sans elles, l'encart et Lumi répondent « Pathly a refusé
+   `main` ni en prod. Sans elles, l'encart et Pathly répondent « Pathly a refusé
    la demande ».
 2. **Essai réel.** Avec une vraie clé limitée à un Espace sur un Drupal de
-   test public : Ping créé, Lumi lancé, Flow enregistré, rejeu après
+   test public : Ping créé, Pathly lancé, Flow enregistré, rejeu après
    `drush pm:install`, badge. Non fait : il faut les routes de #662 en prod.
 3. **Écran Clés d'API.** Le module pointe vers `https://pathlyhq.com/settings`
    pour créer une clé. Vérifier que c'est le bon écran (non vérifié).

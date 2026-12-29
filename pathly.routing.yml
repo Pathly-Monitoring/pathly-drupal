@@ -13,3 +13,12 @@ pathly.report:
     _title: 'Pathly'
   requirements:
     _permission: 'administer pathly'
+
+pathly.deployed:
+  path: '/admin/reports/pathly/deployed'
+  defaults:
+    _controller: '\Drupal\pathly\Controller\ReportController::deployed'
+    _title: 'Pathly'
+  requirements:
+    _permission: 'administer pathly'
+    _csrf_token: 'TRUE'

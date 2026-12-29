@@ -1,6 +1,6 @@
 {
     "name": "drupal/pathly",
-    "description": "Watches the path of your Drupal site with Pathly: Ping, Flow prepared by Lumi, replay after each update, status in the administration and uptime badge.",
+    "description": "Watches the path of your Drupal site with Pathly: Ping, Flow prepared by Pathly, replay after each update, status in the administration and uptime badge.",
     "type": "drupal-module",
     "license": "GPL-2.0-or-later",
     "homepage": "https://pathlyhq.com",

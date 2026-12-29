@@ -8,14 +8,14 @@ msgstr ""
 "Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n>1);\n"
 
-msgid "A Flow on a shop puts a product in a test cart. Your abandoned cart reminders may count these carts."
-msgstr "Sur une boutique, un Flow met un produit dans un panier de test. Vos relances de panier abandonné peuvent compter ces paniers."
-
 msgid "A Pathly API key starts with sp_."
 msgstr "Une clé d'API Pathly commence par sp_."
 
 msgid "A key is saved. It is never shown again. Leave the field empty to keep it."
 msgstr "Une clé est enregistrée. Elle n'est plus jamais affichée. Laissez le champ vide pour la garder."
+
+msgid "A Flow on a shop puts a product in a test cart. Your abandoned cart reminders may count these carts."
+msgstr "Sur une boutique, un Flow met un produit dans un panier de test. Vos relances de panier abandonné peuvent compter ces paniers."
 
 msgid "API key"
 msgstr "Clé d'API"
@@ -47,38 +47,38 @@ msgstr "Flow existant"
 msgid "Flow of the visitor path"
 msgstr "Flow du parcours des visiteurs"
 
-msgid "Flow proposed by Lumi, already replayed once"
-msgstr "Flow proposé par Lumi, déjà rejoué une fois"
+msgid "Flow proposed by the agent, already replayed once"
+msgstr "Flow proposé par l'agent, déjà rejoué une fois"
 
-msgid "I manage this site. Lumi may open it in a test browser: it pays nothing, sends no form and only types test values."
-msgstr "Je gère ce site. Lumi peut l'ouvrir dans un navigateur de test : il ne paie rien, n'envoie aucun formulaire et ne saisit que des valeurs de test."
+msgid "I manage this site. Pathly, the AI test agent, may open it in a test browser: it pays nothing, sends no form and only types test values."
+msgstr "Je gère ce site. Pathly, l'agent IA de test, peut l'ouvrir dans un navigateur de test : il ne paie rien, n'envoie aucun formulaire et ne saisit que des valeurs de test."
 
 msgid "Login page"
 msgstr "Page de connexion"
 
-msgid "Lumi could not open the site. Check that it is public."
-msgstr "Lumi n'a pas pu ouvrir le site. Vérifiez qu'il est public."
+msgid "The Pathly agent could not open the site. Check that it is public."
+msgstr "L'agent Pathly n'a pas pu ouvrir le site. Vérifiez qu'il est public."
 
-msgid "Lumi found no Flow it could replay on this site. You can record the Flow in Pathly."
-msgstr "Lumi n'a trouvé aucun Flow qu'il puisse rejouer sur ce site. Vous pouvez enregistrer le Flow dans Pathly."
+msgid "The agent found no Flow it could replay on this site. You can record the Flow in Pathly."
+msgstr "L'agent n'a trouvé aucun Flow qu'il puisse rejouer sur ce site. Vous pouvez enregistrer le Flow dans Pathly."
 
-msgid "Lumi is exploring the site and replays each Flow it finds. This takes up to two minutes."
-msgstr "Lumi explore le site et rejoue chaque Flow qu'il trouve. Cela prend jusqu'à deux minutes."
+msgid "The agent is exploring the site and replays each Flow it finds. This takes up to two minutes."
+msgstr "L'agent explore le site et rejoue chaque Flow qu'il trouve. Cela prend jusqu'à deux minutes."
 
-msgid "Lumi is exploring the site. Refresh this page in a minute."
-msgstr "Lumi explore le site. Actualisez cette page dans une minute."
+msgid "The agent is exploring the site. Refresh this page in a minute."
+msgstr "L'agent explore le site. Actualisez cette page dans une minute."
 
-msgid "Lumi is very busy. Try again in a minute."
-msgstr "Lumi est très demandé. Réessayez dans une minute."
+msgid "The Pathly agent is very busy. Try again in a minute."
+msgstr "L'agent Pathly est très sollicité. Réessayez dans une minute."
 
-msgid "Lumi, the Flow assistant, is paused. Create the Flow in Pathly instead."
-msgstr "Lumi, l'assistant Flow, est en pause. Créez le Flow dans Pathly."
+msgid "The Pathly agent is paused. Create the Flow in Pathly instead."
+msgstr "L'agent Pathly est en pause. Créez le Flow dans Pathly."
 
 msgid "No Flow yet: after an update, the Ping is replayed instead."
 msgstr "Pas encore de Flow : après une mise à jour, c'est le Ping qui est rejoué."
 
-msgid "No account yet? <a href=\":signup\" target=\"_blank\" rel=\"noopener\">Create a free account</a>, then create an API key in <a href=\":keys\" target=\"_blank\" rel=\"noopener\">Pathly settings</a>. Prefer a key limited to one Space."
-msgstr "Pas encore de compte ? <a href=\":signup\" target=\"_blank\" rel=\"noopener\">Créez un compte gratuit</a>, puis une clé d'API dans les <a href=\":keys\" target=\"_blank\" rel=\"noopener\">réglages de Pathly</a>. Préférez une clé limitée à un Espace."
+msgid "No account yet? <a href=\":signup\" target=\"_blank\" rel=\"noopener\">Start the 14-day trial</a>, then create an API key in <a href=\":keys\" target=\"_blank\" rel=\"noopener\">Pathly settings</a>. Prefer a key limited to one Space."
+msgstr "Pas encore de compte ? <a href=\":signup\" target=\"_blank\" rel=\"noopener\">Commencez l'essai de 14 jours</a>, puis créez une clé d'API dans les <a href=\":keys\" target=\"_blank\" rel=\"noopener\">réglages de Pathly</a>. Préférez une clé limitée à un Espace."
 
 msgid "Paste a Pathly API key (sp_...). Scopes: org:read, scenarios:read, scenarios:write, runs:read, runs:trigger, assistant:run, assistant:save, status:read, status:write."
 msgstr "Collez une clé d'API Pathly (sp_...). Portées : org:read, scenarios:read, scenarios:write, runs:read, runs:trigger, assistant:run, assistant:save, status:read, status:write."
@@ -104,8 +104,8 @@ msgstr "Badge de disponibilité Pathly"
 msgid "Pathly watches the path of your visitors. Ping checks that the site answers. Flow replays a visit in a real browser, up to the form or the checkout page, and keeps a screenshot of the step that breaks."
 msgstr "Pathly surveille le parcours de vos visiteurs. Ping vérifie que le site répond. Flow rejoue une visite dans un vrai navigateur, jusqu'au formulaire ou à la page de paiement, et garde une capture de l'étape qui casse."
 
-msgid "Pathly watches the path of your visitors: Ping checks that the site answers, Flow replays a visit in a real browser. This module creates the Ping of the site, lets Lumi prepare the Flow, replays the Flow after each update and shows the status in the administration."
-msgstr "Pathly surveille le parcours de vos visiteurs. Ping vérifie que le site répond. Flow rejoue une visite dans un vrai navigateur. Ce module crée le Ping du site, laisse Lumi préparer le Flow, rejoue le Flow après chaque mise à jour et affiche l'état dans l'administration."
+msgid "Pathly watches the path of your visitors: Ping checks that the site answers, Flow replays a visit in a real browser. This module creates the Ping of the site, lets Pathly, the AI test agent, prepare the Flow, replays the Flow after each update and shows the status in the administration."
+msgstr "Pathly surveille le parcours de vos visiteurs. Ping vérifie que le site répond. Flow rejoue une visite dans un vrai navigateur. Ce module crée le Ping du site, laisse Pathly, l'agent IA de test, préparer le Flow, rejoue le Flow après chaque mise à jour et affiche l'état dans l'administration."
 
 msgid "Pathly: Ping and Flow status"
 msgstr "Pathly : état du Ping et du Flow"
@@ -113,8 +113,8 @@ msgstr "Pathly : état du Ping et du Flow"
 msgid "Ping watches @url."
 msgstr "Le Ping surveille @url."
 
-msgid "Prepare the Flow with Lumi"
-msgstr "Préparer le Flow avec Lumi"
+msgid "Prepare the Flow with the agent"
+msgstr "Préparer le Flow avec l'agent"
 
 msgid "Publishes the Pathly status page of the key. Then place the \"Pathly uptime badge\" block. The image of the badge is loaded from api.pathlyhq.com by the browser of your visitors."
 msgstr "Publie la page de statut Pathly de la clé. Placez ensuite le bloc « Badge de disponibilité Pathly ». L'image du badge est chargée depuis api.pathlyhq.com par le navigateur de vos visiteurs."
@@ -131,11 +131,11 @@ msgstr "Enregistrer ce Flow"
 msgid "Show the uptime badge"
 msgstr "Afficher le badge de disponibilité"
 
-msgid "Start Lumi again"
-msgstr "Relancer Lumi"
+msgid "Start the agent again"
+msgstr "Relancer l'agent"
 
-msgid "Start Lumi first."
-msgstr "Lancez d'abord Lumi."
+msgid "Start the Pathly agent first."
+msgstr "Lancez d'abord l'agent Pathly."
 
 msgid "The Flow is saved in Pathly. It runs now, then on its schedule and after each update."
 msgstr "Le Flow est enregistré dans Pathly. Il tourne tout de suite, puis à son rythme et après chaque mise à jour."
@@ -167,11 +167,11 @@ msgstr "Utiliser ce Flow"
 msgid "Visitor path"
 msgstr "Parcours de visiteur"
 
-msgid "You have used all the Lumi trials of your plan for today. Try again tomorrow, or upgrade your plan in Pathly."
-msgstr "Vous avez utilisé tous les essais de Lumi de votre offre pour aujourd'hui. Réessayez demain, ou changez d'offre dans Pathly."
+msgid "You have used all the agent trials for today. Try again tomorrow."
+msgstr "Vous avez utilisé tous les essais de l'agent pour aujourd'hui. Réessayez demain."
 
-msgid "Your Pathly plan is full. Upgrade it in Pathly, or remove a Ping or a Flow."
-msgstr "Votre offre Pathly est pleine. Changez d'offre dans Pathly, ou retirez un Ping ou un Flow."
+msgid "All your Pathly slots are taken. Add one in Pathly, or remove a Ping or a Flow."
+msgstr "Toutes vos places Pathly sont prises. Ajoutez-en une dans Pathly, ou retirez un Ping ou un Flow."
 
 msgid "Choose another one"
 msgstr "En choisir un autre"
@@ -179,8 +179,8 @@ msgstr "En choisir un autre"
 msgid "Connect the site"
 msgstr "Connecter le site"
 
-msgid "Create a free account"
-msgstr "Créer un compte gratuit"
+msgid "Start the 14-day trial"
+msgstr "Commencer l'essai de 14 jours"
 
 msgid "Deleted in Pathly."
 msgstr "Supprimé dans Pathly."
@@ -241,3 +241,39 @@ msgstr "Le rejeu après une mise à jour (@trigger) a échoué : HTTP @status @c
 
 msgid "Replay requested in Pathly after an update (@trigger)."
 msgstr "Rejeu demandé à Pathly après une mise à jour (@trigger)."
+
+msgid "Agent"
+msgstr "Agent"
+
+msgid "All good"
+msgstr "Tout va bien"
+
+msgid "Waiting for the first tests"
+msgstr "En attente des premiers tests"
+
+msgid "I just updated my site"
+msgstr "Je viens de mettre à jour mon site"
+
+msgid "Pathly was told that your site changed. It replays the tests now."
+msgstr "Pathly sait que votre site a changé. Il rejoue les tests maintenant."
+
+msgid "The signal could not be sent now. Pathly will still see the change at its next check."
+msgstr "Le signal n'a pas pu être envoyé maintenant. Pathly verra quand même le changement à sa prochaine vérification."
+
+msgid "Pathly, the AI test agent: €7, €19 or €49 excl. VAT per month and per scenario, 14-day trial."
+msgstr "Pathly, l'agent IA de test : 7 €, 19 € ou 49 € HT par mois et par scénario, essai de 14 jours."
+
+msgid "@count problem on your cart"
+msgid_plural "@count problems on your cart"
+msgstr[0] "@count problème sur votre panier"
+msgstr[1] "@count problèmes sur votre panier"
+
+msgid "@count test passed"
+msgid_plural "@count tests passed"
+msgstr[0] "@count test réussi"
+msgstr[1] "@count tests réussis"
+
+msgid "@count proposal"
+msgid_plural "@count proposals"
+msgstr[0] "@count proposition"
+msgstr[1] "@count propositions"

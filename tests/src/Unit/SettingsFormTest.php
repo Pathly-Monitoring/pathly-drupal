@@ -278,12 +278,12 @@ class SettingsFormTest extends PathlyUnitTestBase {
     $this->container->get('messenger')->deleteAll();
     $this->press('prepareFlow', ['confirm_owner' => 1]);
     $this->assertSame(self::TRIAL, $state->get(Connector::TRIAL)['id']);
-    $this->assertContains('Lumi is exploring the site. Refresh this page in a minute.', $this->messages('status'));
+    $this->assertContains('The agent is exploring the site. Refresh this page in a minute.', $this->messages('status'));
 
     $state->delete(Connector::TRIAL);
     $this->container->get('messenger')->deleteAll();
     $this->press('prepareFlow', ['confirm_owner' => 1]);
-    $this->assertSame(['Lumi could not open the site. Check that it is public.'], $this->messages('error'));
+    $this->assertSame(['The Pathly agent could not open the site. Check that it is public.'], $this->messages('error'));
 
     $this->press('refresh');
     $state->set(Connector::TRIAL, ['id' => self::TRIAL]);
@@ -295,7 +295,7 @@ class SettingsFormTest extends PathlyUnitTestBase {
     $state->set(Connector::TRIAL, ['id' => self::TRIAL]);
     $this->container->get('messenger')->deleteAll();
     $this->press('saveFlow', ['proposal' => '0']);
-    $this->assertSame(['Your Pathly plan is full. Upgrade it in Pathly, or remove a Ping or a Flow.'], $this->messages('error'));
+    $this->assertSame(['All your Pathly slots are taken. Add one in Pathly, or remove a Ping or a Flow.'], $this->messages('error'));
 
     $this->press('forgetTrial');
     $this->assertNull($state->get(Connector::TRIAL));
