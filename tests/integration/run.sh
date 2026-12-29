@@ -13,6 +13,7 @@ set -euo pipefail
 TOKEN_OLD="${TOKEN_OLD:-1.16.0}"
 TOKEN_NEW="${TOKEN_NEW:-1.17.0}"
 KEY="sp_integration_key_0123456789abcdef"
+SPACE_KEY="sp_space_integration_key_0123456789"
 FLOW="22222222-2222-4222-8222-222222222222"
 LOG=/tmp/pathly-mock.jsonl
 export COMPOSER_ALLOW_SUPERUSER=1 COMPOSER_MEMORY_LIMIT=-1
@@ -33,7 +34,7 @@ submit_form() {
 }
 
 step "Drupal $(php -r 'include "web/core/lib/Drupal.php"; echo \Drupal::VERSION;'), PHP $(php -r 'echo PHP_VERSION;')"
-composer require --no-interaction --no-progress --quiet drush/drush "drupal/token:$TOKEN_OLD"
+composer require --no-interaction --no-progress --quiet "drush/drush:^13" "drupal/token:$TOKEN_OLD"
 
 step "Copie du module"
 mkdir -p web/modules/custom
@@ -63,6 +64,14 @@ drush cache:rebuild
 drush cron
 [ ! -s "$LOG" ] || fail "des appels sont partis avant la configuration : $(cat "$LOG")"
 
+step "Clé limitée à un Espace : propositions en 404, aucun avertissement"
+submit_form "['api_key' => '$SPACE_KEY', 'replay_after_updates' => 1, 'op' => 'Save configuration']"
+REPORT=$(drush php:eval "echo \Drupal::service('renderer')->renderInIsolation(\Drupal::service('pathly.status_report')->render());")
+echo "$REPORT" | grep -qiE 'messages--(error|warning)|alert|introuvable|not found' && fail "avertissement permanent avec une clé limitée à un Espace : $(echo "$REPORT" | head -c 400)"
+[ "$(calls 'GET /v1/sites/shop.test/proposals')" -ge 1 ] || fail "propositions non demandées"
+rm -f "$LOG"
+drush php:eval "\Drupal::state()->delete('pathly.api_key'); \Drupal::state()->delete('pathly.ping_id'); \Drupal::state()->delete('pathly.proof'); Drupal::state()->delete('pathly.proof_attempt');"
+
 step "Configuration par le formulaire (clé, badge)"
 submit_form "['api_key' => '$KEY', 'replay_after_updates' => 1, 'op' => 'Save configuration']"
 [ "$(calls 'GET /v1/account')" -ge 1 ] || fail "clé non vérifiée"
@@ -75,6 +84,10 @@ grep -q '"keyOk":false' "$LOG" && fail "un appel sans la bonne clé"
 grep -q 'pathly-drupal/' "$LOG" || fail "User-Agent du module absent"
 drush php:eval "echo \Drupal::state()->get('pathly.api_key') ? 'cle-ok' : 'cle-absente';" | grep -q cle-ok || fail "clé non enregistrée"
 drush config:get pathly.settings badge_enabled | grep -q true || fail "badge non activé"
+
+[ "$(calls 'GET /v1/sites/shop.test/ownership-proof')" -ge 1 ] || fail "preuve de propriété non demandée sur la route du site"
+HOME=$(drush php:eval "echo \Drupal::service('http_kernel')->handle(\Symfony\Component\HttpFoundation\Request::create('http://shop.test/'))->getContent();")
+echo "$HOME" | grep -q 'name="pathly-verification" content="mockTokenAbcDef0123456789"' || fail "balise de vérification absente de la page d'accueil"
 
 step "Rattachement d'un Flow existant"
 submit_form "['existing_flow' => '$FLOW', 'op' => 'Use this Flow']"
@@ -99,6 +112,9 @@ drush state:delete pathly.last_replay
 drush cache:rebuild
 drush cron
 [ "$(calls "POST /v1/scenarios/$FLOW/run")" -eq 2 ] || fail "rejeu sans mise à jour"
+
+step "Journal Drupal : aucune erreur PHP"
+[ -z "$(drush watchdog:show --type=php --count=50 --format=list 2>/dev/null)" ] || fail "erreurs PHP dans le journal : $(drush watchdog:show --type=php --count=5)"
 
 step "Désinstallation : page dépubliée, clé, réglages et état effacés"
 drush pm:uninstall pathly -y

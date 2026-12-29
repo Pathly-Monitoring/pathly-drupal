@@ -15,7 +15,7 @@ use Drupal\pathly\Links;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * Settings of the module: API key, Flow prepared by Lumi, replay and badge.
+ * Module settings: API key, Flow prepared by the agent, replay and badge.
  *
  * Only for the users who may "administer pathly". Drupal adds a CSRF token
  * to the form.
@@ -81,7 +81,7 @@ class SettingsForm extends ConfigFormBase {
       '#open' => !$connected,
     ];
     $form['account']['signup'] = [
-      '#markup' => '<p>' . $this->t('No account yet? <a href=":signup" target="_blank" rel="noopener">Create a free account</a>, then create an API key in <a href=":keys" target="_blank" rel="noopener">Pathly settings</a>. Prefer a key limited to one Space.', [
+      '#markup' => '<p>' . $this->t('No account yet? <a href=":signup" target="_blank" rel="noopener">Start the 14-day trial</a>, then create an API key in <a href=":keys" target="_blank" rel="noopener">Pathly settings</a>. Prefer a key limited to one Space.', [
         ':signup' => Links::signup($this->languages->getCurrentLanguage()->getId()),
         ':keys' => Links::API_KEYS,
       ]) . '</p>',
@@ -131,7 +131,7 @@ class SettingsForm extends ConfigFormBase {
   }
 
   /**
-   * Flow section: existing Flow, or Flow prepared by Lumi.
+   * Flow section: existing Flow, or Flow prepared by the Pathly agent.
    */
   protected function buildFlow(array &$form, FormStateInterface $form_state): void {
     $form['flow'] = [
@@ -169,18 +169,21 @@ class SettingsForm extends ConfigFormBase {
   }
 
   /**
-   * Lumi part: start, wait, choose.
+   * Agent part: start, wait, choose.
    */
   protected function buildLumi(array &$element): void {
     $trial = $this->attempt(fn () => $this->connector->trial(), NULL);
     if ($trial === NULL) {
+      $element['pricing'] = [
+        '#markup' => '<p class="description">' . $this->t('Pathly, the AI test agent: €7, €19 or €49 excl. VAT per month and per scenario, 14-day trial.') . '</p>',
+      ];
       $element['confirm_owner'] = [
         '#type' => 'checkbox',
-        '#title' => $this->t('I manage this site. Lumi may open it in a test browser: it pays nothing, sends no form and only types test values.'),
+        '#title' => $this->t('I manage this site. Pathly, the AI test agent, may open it in a test browser: it pays nothing, sends no form and only types test values.'),
       ];
       $element['prepare'] = [
         '#type' => 'submit',
-        '#value' => $this->t('Prepare the Flow with Lumi'),
+        '#value' => $this->t('Prepare the Flow with the agent'),
         '#submit' => ['::prepareFlow'],
         '#limit_validation_errors' => [['confirm_owner']],
       ];
@@ -191,7 +194,7 @@ class SettingsForm extends ConfigFormBase {
     $proposals = $item['proposals'] ?? [];
     if (!\in_array($status, ['ready', 'not_found', 'failed'], TRUE)) {
       $element['waiting'] = [
-        '#markup' => '<p>' . $this->t('Lumi is exploring the site and replays each Flow it finds. This takes up to two minutes.') . '</p>',
+        '#markup' => '<p>' . $this->t('The agent is exploring the site and replays each Flow it finds. This takes up to two minutes.') . '</p>',
       ];
       $element['refresh'] = [
         '#type' => 'submit',
@@ -208,7 +211,7 @@ class SettingsForm extends ConfigFormBase {
       }
       $element['proposal'] = [
         '#type' => 'radios',
-        '#title' => $this->t('Flow proposed by Lumi, already replayed once'),
+        '#title' => $this->t('Flow proposed by the agent, already replayed once'),
         '#options' => $options,
         '#default_value' => $this->connector->preferredIndex($proposals),
       ];
@@ -221,12 +224,12 @@ class SettingsForm extends ConfigFormBase {
     }
     else {
       $element['none'] = [
-        '#markup' => '<p>' . $this->t('Lumi found no Flow it could replay on this site. You can record the Flow in Pathly.') . '</p>',
+        '#markup' => '<p>' . $this->t('The agent found no Flow it could replay on this site. You can record the Flow in Pathly.') . '</p>',
       ];
     }
     $element['restart'] = [
       '#type' => 'submit',
-      '#value' => $this->t('Start Lumi again'),
+      '#value' => $this->t('Start the agent again'),
       '#submit' => ['::forgetTrial'],
       '#limit_validation_errors' => [],
     ];
@@ -294,7 +297,7 @@ class SettingsForm extends ConfigFormBase {
   }
 
   /**
-   * Starts Lumi on the site.
+   * Starts the agent on the site.
    */
   public function prepareFlow(array &$form, FormStateInterface $form_state): void {
     if (!$form_state->getValue('confirm_owner')) {
@@ -303,7 +306,7 @@ class SettingsForm extends ConfigFormBase {
     }
     $this->attempt(function () {
       $this->connector->prepareFlow();
-      $this->messenger()->addStatus($this->t('Lumi is exploring the site. Refresh this page in a minute.'));
+      $this->messenger()->addStatus($this->t('The agent is exploring the site. Refresh this page in a minute.'));
     });
   }
 
@@ -313,7 +316,7 @@ class SettingsForm extends ConfigFormBase {
   public function refresh(array &$form, FormStateInterface $form_state): void {}
 
   /**
-   * Saves the Flow chosen among the proposals of Lumi.
+   * Saves the Flow chosen among the proposals of the agent.
    */
   public function saveFlow(array &$form, FormStateInterface $form_state): void {
     $index = (int) $form_state->getValue('proposal');
@@ -324,7 +327,7 @@ class SettingsForm extends ConfigFormBase {
   }
 
   /**
-   * Forgets the Lumi trial, to start again.
+   * Forgets the trial of the agent, to start again.
    */
   public function forgetTrial(array &$form, FormStateInterface $form_state): void {
     $this->connector->forgetTrial();
@@ -349,7 +352,7 @@ class SettingsForm extends ConfigFormBase {
   }
 
   /**
-   * Address of the site, sent to Pathly for the Ping and Lumi.
+   * Address of the site, sent to Pathly for the Ping and the agent.
    */
   protected function siteUrl(): string {
     return Url::fromRoute('<front>', [], ['absolute' => TRUE])->toString();

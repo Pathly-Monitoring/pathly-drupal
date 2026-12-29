@@ -1,0 +1,279 @@
+# Brazilian Portuguese translation of Pathly (Drupal module).
+msgid ""
+msgstr ""
+"Project-Id-Version: pathly\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt-br\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A Pathly API key starts with sp_."
+msgstr "Uma chave de API do Pathly começa com sp_."
+
+msgid "A key is saved. It is never shown again. Leave the field empty to keep it."
+msgstr "Uma chave está salva. Ela nunca é exibida de novo. Deixe o campo vazio para mantê-la."
+
+msgid "A Flow on a shop puts a product in a test cart. Your abandoned cart reminders may count these carts."
+msgstr "Em uma loja, um Flow coloca um produto em um carrinho de teste. Seus lembretes de carrinho abandonado podem contar esses carrinhos."
+
+msgid "API key"
+msgstr "Chave de API"
+
+msgid "Cart, up to the checkout page (nothing is paid)"
+msgstr "Carrinho, até a página de pagamento (nada é pago)"
+
+msgid "Confirm that you manage this site first."
+msgstr "Confirme primeiro que você administra este site."
+
+msgid "Connect the site to Pathly first."
+msgstr "Conecte primeiro o site ao Pathly."
+
+msgid "Connected. A Ping now watches this site."
+msgstr "Conectado. Um Ping vigia agora este site."
+
+msgid "Connected. The Ping of this site already existed in Pathly: the module uses it."
+msgstr "Conectado. O Ping deste site já existia no Pathly: o módulo o usa."
+
+msgid "Contact form, stopped before sending"
+msgstr "Formulário de contato, parado antes do envio"
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Existing Flow"
+msgstr "Flow existente"
+
+msgid "Flow of the visitor path"
+msgstr "Flow do percurso dos visitantes"
+
+msgid "Flow proposed by the agent, already replayed once"
+msgstr "Flow proposto pelo agente, já repetido uma vez"
+
+msgid "I manage this site. Pathly, the AI test agent, may open it in a test browser: it pays nothing, sends no form and only types test values."
+msgstr "Eu administro este site. O Pathly, o agente de IA de testes, pode abri-lo em um navegador de teste: ele não paga nada, não envia nenhum formulário e só digita valores de teste."
+
+msgid "Login page"
+msgstr "Página de login"
+
+msgid "The Pathly agent could not open the site. Check that it is public."
+msgstr "O agente do Pathly não conseguiu abrir o site. Verifique se ele é público."
+
+msgid "The agent found no Flow it could replay on this site. You can record the Flow in Pathly."
+msgstr "O agente não encontrou nenhum Flow que pudesse repetir neste site. Você pode gravar o Flow no Pathly."
+
+msgid "The agent is exploring the site and replays each Flow it finds. This takes up to two minutes."
+msgstr "O agente explora o site e repete cada Flow que encontra. Leva até dois minutos."
+
+msgid "The agent is exploring the site. Refresh this page in a minute."
+msgstr "O agente está explorando o site. Atualize esta página em um minuto."
+
+msgid "The Pathly agent is very busy. Try again in a minute."
+msgstr "O agente do Pathly está muito ocupado. Tente de novo em um minuto."
+
+msgid "The Pathly agent is paused. Create the Flow in Pathly instead."
+msgstr "O agente do Pathly está em pausa. Crie o Flow no Pathly."
+
+msgid "No Flow yet: after an update, the Ping is replayed instead."
+msgstr "Ainda não há Flow: após uma atualização, o Ping é repetido no lugar."
+
+msgid "No account yet? <a href=\":signup\" target=\"_blank\" rel=\"noopener\">Start the 14-day trial</a>, then create an API key in <a href=\":keys\" target=\"_blank\" rel=\"noopener\">Pathly settings</a>. Prefer a key limited to one Space."
+msgstr "Ainda não tem conta? <a href=\":signup\" target=\"_blank\" rel=\"noopener\">Comece o teste de 14 dias</a> e crie uma chave de API nas <a href=\":keys\" target=\"_blank\" rel=\"noopener\">configurações do Pathly</a>. Prefira uma chave limitada a um Espaço."
+
+msgid "Paste a Pathly API key (sp_...). Scopes: org:read, scenarios:read, scenarios:write, runs:read, runs:trigger, assistant:run, assistant:save, status:read, status:write."
+msgstr "Cole uma chave de API do Pathly (sp_...). Escopos: org:read, scenarios:read, scenarios:write, runs:read, runs:trigger, assistant:run, assistant:save, status:read, status:write."
+
+msgid "Pathly account"
+msgstr "Conta Pathly"
+
+msgid "Pathly cannot open this site address. Check that the site is public."
+msgstr "O Pathly não consegue abrir o endereço deste site. Verifique se o site é público."
+
+msgid "Pathly could not be reached. Try again in a few minutes."
+msgstr "Não foi possível acessar o Pathly. Tente de novo em alguns minutos."
+
+msgid "Pathly refused the request. Try again later."
+msgstr "O Pathly recusou a solicitação. Tente de novo mais tarde."
+
+msgid "Pathly refused this API key: it is wrong, revoked or expired."
+msgstr "O Pathly recusou esta chave de API: ela está errada, revogada ou expirou."
+
+msgid "Pathly uptime badge"
+msgstr "Selo de disponibilidade do Pathly"
+
+msgid "Pathly watches the path of your visitors. Ping checks that the site answers. Flow replays a visit in a real browser, up to the form or the checkout page, and keeps a screenshot of the step that breaks."
+msgstr "O Pathly vigia o percurso dos seus visitantes. O Ping verifica que o site responde. O Flow repete uma visita em um navegador real, até o formulário ou a página de pagamento, e guarda uma captura da etapa que quebra."
+
+msgid "Pathly watches the path of your visitors: Ping checks that the site answers, Flow replays a visit in a real browser. This module creates the Ping of the site, lets Pathly, the AI test agent, prepare the Flow, replays the Flow after each update and shows the status in the administration."
+msgstr "O Pathly vigia o percurso dos seus visitantes. O Ping verifica que o site responde. O Flow repete uma visita em um navegador real. Este módulo cria o Ping do site, deixa o Pathly, o agente de IA de testes, preparar o Flow, repete o Flow após cada atualização e mostra o estado na administração."
+
+msgid "Pathly: Ping and Flow status"
+msgstr "Pathly: estado do Ping e do Flow"
+
+msgid "Ping watches @url."
+msgstr "O Ping vigia @url."
+
+msgid "Prepare the Flow with the agent"
+msgstr "Preparar o Flow com o agente"
+
+msgid "Publishes the Pathly status page of the key. Then place the \"Pathly uptime badge\" block. The image of the badge is loaded from api.pathlyhq.com by the browser of your visitors."
+msgstr "Publica a página de status do Pathly da chave. Depois, coloque o bloco «Selo de disponibilidade do Pathly». A imagem do selo é carregada de api.pathlyhq.com pelo navegador dos seus visitantes."
+
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgid "Replay the Flow after each update of Drupal core, a module or a theme"
+msgstr "Repetir o Flow após cada atualização do núcleo do Drupal, de um módulo ou de um tema"
+
+msgid "Save this Flow"
+msgstr "Salvar este Flow"
+
+msgid "Show the uptime badge"
+msgstr "Mostrar o selo de disponibilidade"
+
+msgid "Start the agent again"
+msgstr "Iniciar o agente de novo"
+
+msgid "Start the Pathly agent first."
+msgstr "Inicie primeiro o agente do Pathly."
+
+msgid "The Flow is saved in Pathly. It runs now, then on its schedule and after each update."
+msgstr "O Flow está salvo no Pathly. Ele roda agora, depois no seu ritmo e após cada atualização."
+
+msgid "The key is set in settings.php."
+msgstr "A chave está definida em settings.php."
+
+msgid "The site is disconnected. The Ping and the Flow stay in your Pathly account."
+msgstr "O site está desconectado. O Ping e o Flow continuam na sua conta Pathly."
+
+msgid "This API key lacks a scope. Create a key with the scopes listed under the API key field."
+msgstr "Falta um escopo nesta chave de API. Crie uma chave com os escopos indicados sob o campo da chave."
+
+msgid "This Flow is now replayed after each update."
+msgstr "Este Flow agora é repetido após cada atualização."
+
+msgid "This Flow is replayed after each update: <a href=\":url\" target=\"_blank\" rel=\"noopener\">see it in Pathly</a>."
+msgstr "Este Flow é repetido após cada atualização: <a href=\":url\" target=\"_blank\" rel=\"noopener\">veja-o no Pathly</a>."
+
+msgid "Too many calls to Pathly. Try again in a minute."
+msgstr "Muitas chamadas ao Pathly. Tente de novo em um minuto."
+
+msgid "Uptime watched by Pathly"
+msgstr "Disponibilidade vigiada pelo Pathly"
+
+msgid "Use this Flow"
+msgstr "Usar este Flow"
+
+msgid "Visitor path"
+msgstr "Percurso do visitante"
+
+msgid "You have used all the agent trials for today. Try again tomorrow."
+msgstr "Você usou todos os testes do agente de hoje. Tente amanhã."
+
+msgid "All your Pathly slots are taken. Add one in Pathly, or remove a Ping or a Flow."
+msgstr "Todas as suas vagas do Pathly estão ocupadas. Adicione uma no Pathly ou remova um Ping ou um Flow."
+
+msgid "Choose another one"
+msgstr "Escolher outro"
+
+msgid "Connect the site"
+msgstr "Conectar o site"
+
+msgid "Start the 14-day trial"
+msgstr "Começar o teste de 14 dias"
+
+msgid "Deleted in Pathly."
+msgstr "Excluído no Pathly."
+
+msgid "Failing"
+msgstr "Com falha"
+
+msgid "Last failure"
+msgstr "Última falha"
+
+msgid "Not run yet"
+msgstr "Ainda não executado"
+
+msgid "Not set up yet."
+msgstr "Ainda não configurado."
+
+msgid "Open Pathly"
+msgstr "Abrir o Pathly"
+
+msgid "Plan and billing"
+msgstr "Plano e cobrança"
+
+msgid "Plan"
+msgstr "Plano"
+
+msgid "Screenshot of the step that failed"
+msgstr "Captura da etapa com falha"
+
+msgid "Set it up"
+msgstr "Configurá-lo"
+
+msgid "The site is not connected to Pathly yet."
+msgstr "O site ainda não está conectado ao Pathly."
+
+msgid "Watches the path of your site with Pathly: Ping if it is up, Flow if a visitor can walk it. Replays the Flow after each update."
+msgstr "Vigia o percurso do seu site com o Pathly: Ping se responde, Flow se um visitante consegue percorrê-lo. Repete o Flow após cada atualização."
+
+msgid "Administer Pathly"
+msgstr "Administrar o Pathly"
+
+msgid "Set the Pathly API key, prepare the Flow and see the Ping and Flow status."
+msgstr "Definir a chave de API do Pathly, preparar o Flow e ver o estado do Ping e do Flow."
+
+msgid "Connect the site to Pathly: Ping, Flow and uptime badge."
+msgstr "Conectar o site ao Pathly: Ping, Flow e selo de disponibilidade."
+
+msgid "Ping and Flow status, last failure, plan and quotas."
+msgstr "Estado do Ping e do Flow, última falha, plano e cotas."
+
+msgid "Pathly settings"
+msgstr "Configurações do Pathly"
+
+msgid "Replay the Flow after an update of Drupal core, a module or a theme"
+msgstr "Repetir o Flow após uma atualização do núcleo do Drupal, de um módulo ou de um tema"
+
+msgid "The replay after an update (@trigger) failed: HTTP @status @code."
+msgstr "A repetição após uma atualização (@trigger) falhou: HTTP @status @code."
+
+msgid "Replay requested in Pathly after an update (@trigger)."
+msgstr "Repetição solicitada ao Pathly após uma atualização (@trigger)."
+
+msgid "Agent"
+msgstr "Agente"
+
+msgid "All good"
+msgstr "Tudo certo"
+
+msgid "Waiting for the first tests"
+msgstr "Aguardando os primeiros testes"
+
+msgid "I just updated my site"
+msgstr "Acabei de atualizar meu site"
+
+msgid "Pathly was told that your site changed. It replays the tests now."
+msgstr "O Pathly foi avisado de que seu site mudou. Ele repete os testes agora."
+
+msgid "The signal could not be sent now. Pathly will still see the change at its next check."
+msgstr "Não foi possível enviar o sinal agora. O Pathly verá a mudança na próxima verificação."
+
+msgid "Pathly, the AI test agent: €7, €19 or €49 excl. VAT per month and per scenario, 14-day trial."
+msgstr "Pathly, o agente de IA de testes: 7 €, 19 € ou 49 € sem IVA por mês e por cenário, teste de 14 dias."
+
+msgid "@count problem on your cart"
+msgid_plural "@count problems on your cart"
+msgstr[0] "@count problema no seu carrinho"
+msgstr[1] "@count problemas no seu carrinho"
+
+msgid "@count test passed"
+msgid_plural "@count tests passed"
+msgstr[0] "@count teste aprovado"
+msgstr[1] "@count testes aprovados"
+
+msgid "@count proposal"
+msgid_plural "@count proposals"
+msgstr[0] "@count proposta"
+msgstr[1] "@count propostas"

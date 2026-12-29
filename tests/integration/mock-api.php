@@ -14,6 +14,9 @@ $ping = '11111111-1111-4111-8111-111111111111';
 $flow = '22222222-2222-4222-8222-222222222222';
 $pageId = '44444444-4444-4444-8444-444444444444';
 $key = 'sp_integration_key_0123456789abcdef';
+// A key limited to one Space: same answers, except the proposals of a site
+// (404).
+$spaceKey = 'sp_space_integration_key_0123456789';
 
 $method = $_SERVER['REQUEST_METHOD'];
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -63,9 +66,20 @@ $routes = [
   'GET /v1/status-pages' => [200, ['items' => []]],
   'POST /v1/status-pages' => [201, $page],
   'PATCH /v1/status-pages/' . $pageId => [200, ['public' => FALSE] + $page],
+  'GET /v1/sites/shop.test/ownership-proof' => [200, [
+    'site' => 'shop.test',
+    'verified' => FALSE,
+    'metaTag' => '<meta name="pathly-verification" content="mockTokenAbcDef0123456789">',
+    'metaValue' => 'mockTokenAbcDef0123456789',
+    'instructions' => [],
+  ],
+  ],
+  'GET /v1/sites/shop.test/proposals' => $auth === 'Bearer ' . $spaceKey
+    ? [404, ['error' => 'Not found']]
+    : [200, ['site' => 'shop.test', 'proposals' => [], 'items' => []]],
 ];
 
-[$status, $answer] = $auth !== 'Bearer ' . $key
+[$status, $answer] = !in_array($auth, ['Bearer ' . $key, 'Bearer ' . $spaceKey], TRUE)
   ? [401, ['error' => 'Invalid key']]
   : ($routes["$method $path"] ?? [404, ['error' => 'Not found']]);
 
