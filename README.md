@@ -62,7 +62,9 @@ in the folder that contains `web`:
 
 ```bash
 mkdir -p web/modules/contrib
-curl -fsSL https://github.com/Pathly-Monitoring/pathly-drupal/releases/download/v1.1.0/pathly-1.1.0.tar.gz | tar -xz -C web/modules/contrib
+REPO=https://github.com/Pathly-Monitoring/pathly-drupal
+curl -fsSLO $REPO/releases/download/v1.1.0/pathly-1.1.0.tar.gz
+tar -xzf pathly-1.1.0.tar.gz -C web/modules/contrib
 drush pm:install pathly
 ```
 
