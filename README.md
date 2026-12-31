@@ -45,10 +45,28 @@ The module is a client of the public Pathly API. It only calls
 
 ## Installation
 
+The module is not on drupal.org yet: install it from this repository. Both ways
+below were run on Drupal 11.5 with Drush 13.
+
+With Composer, from the root of your project:
+
 ```bash
-composer require drupal/pathly
+composer config repositories.pathly vcs https://github.com/Pathly-Monitoring/pathly-drupal
+composer require 'drupal/pathly:^1.1'
 drush pm:install pathly
 ```
+
+Without Composer, from the archive of the
+[latest release](https://github.com/Pathly-Monitoring/pathly-drupal/releases/latest),
+in the folder that contains `web`:
+
+```bash
+mkdir -p web/modules/contrib
+curl -fsSL https://github.com/Pathly-Monitoring/pathly-drupal/releases/download/v1.1.0/pathly-1.1.0.tar.gz | tar -xz -C web/modules/contrib
+drush pm:install pathly
+```
+
+No Drush? Enable Pathly on the Extend page (`/admin/modules`).
 
 Installing the module sends nothing to Pathly.
 
